@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "AIAssistedLeanTxGraffiti1"
+  description: >-
+    Unconditional Lean 4 formalization of TxGraffiti Conjecture 1
+    (arXiv:2507.17780), proved by Chakshu Gupta (arXiv:2606.29553):
+    for every finite connected simple graph G with maximum degree Δ(G) ≥ 2,
+    (a(G) + R(G)) / Δ(G) ≤ α(G), via formal proofs of the Caro-Wei bound,
+    the annihilation-number Caro-Wei bound (and connected Δ = 2 refinement),
+    and the Havel-Hakimi residue bound R(G) ≤ α(G).
+  authors:
+    - "Krishna Pusuluri <pusuluri.krishna@gmail.com>"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Krishna Pusuluri <pusuluri.krishna@gmail.com>"
+
+classification:
+  arxiv: ["cs.LO", "math.CO"]
+  msc2020: ["03B35", "05C69", "05C07"]
+
+sources:
+  - title: "In Reverie Together: Ten Years of Mathematical Discovery with a Machine Collaborator"
+    authors:
+      - "Randy Davila"
+      - "Boris Brimkov"
+      - "Ryan Pepper"
+    id: "arXiv:2507.17780"
+    type: "article"
+    location: "https://arxiv.org/abs/2507.17780"
+    relationship: "independently-proves"
+    note: "Source conjecture (TxGraffiti Conjecture 1), also tracked in Google DeepMind formal-conjectures (FormalConjectures/Arxiv/2507.17780/1.lean)."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "An annihilation-number Caro-Wei bound: a TxGraffiti conjecture and an independence-number bracket"
+    authors:
+      - "Chakshu Gupta"
+    id: "arXiv:2606.29553"
+    type: "article"
+    location: "https://arxiv.org/abs/2606.29553"
+    relationship: "adapts"
+    note: "Adapts Gupta's annihilation-number Caro-Wei bound and connected Δ = 2 bound together with a formal Havel-Hakimi switch/domination proof of R(G) ≤ α(G)."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Unconditionally proves TxGraffiti Conjecture 1 in Lean 4 using only the
+    three standard axioms (propext, Classical.choice, Quot.sound). Challenge.lean
+    imports TxGraffiti1/Defs.lean (64 lines, zero sorry) for the exact
+    SimpleGraph.annihilationNumber and SimpleGraph.residue definitions matching
+    FormalConjecturesForMathlib. Does not claim formalization of other TxGraffiti
+    conjectures in arXiv:2507.17780.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "TxGraffiti1Challenge.tx_graffiti_conjecture_1"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini 4 Neon Medium"]
+      framework: "Google Antigravity Orchestrator"
+      tool_setup: "Lean 4, Mathlib4, Lake build/tool-loop feedback; Python used solely for finite-graph invariant sanity checks prior to Lean compilation."
+      cost:
+        wall_time: "several hours across agentic proof sessions"
+        spend_usd: "subscription-based usage"
+        hardware: "API-hosted model; Lean builds on a local Dell Precision 7820 Tower (Intel Xeon Bronze 3104, 6 cores @ 1.70 GHz, 32 GB RAM, NVIDIA Quadro P1000 unused, Ubuntu 26.04.1 LTS)"
+      prompting_notes: "Human specified the target conjecture from formal-conjectures and Palomar verification gates; AI drafted the Lean 4 proof modules, Havel-Hakimi switch invariants, tactics, and paper draft."
+  spend_usd: "subscription-based usage"
+  notes: "All theorem proofs are verified exclusively by the Lean 4 kernel and checked across Lean, nanoda, and con-ron via Palomar Comparator. Python checks were untrusted finite sanity checks only."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The human author is not a specialist in combinatorics, graph theory, or
+    Havel-Hakimi invariants and followed a black-box kernel-verification workflow:
+    inspecting Challenge.lean / TxGraffiti1/Defs.lean statements, AxiomAudit.lean,
+    and automated build/comparator gates across Lean, nanoda, and con-ron.
+
+alignment:
+  namespace: "TxGraffiti1Challenge"
+  statements:
+    - source: "TxGraffiti Conjecture 1 (arXiv:2507.17780; FormalConjectures/Arxiv/2507.17780/1.lean)"
+      lean: "TxGraffiti1Challenge.tx_graffiti_conjecture_1"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match between Challenge.lean and Solution.lean verified by Palomar Comparator across Lean, nanoda, and con-ron."
+
+acknowledgements: "Lean, Mathlib4, Randy Davila, Boris Brimkov, Ryan Pepper, Chakshu Gupta, Google DeepMind formal-conjectures, and the Palomar Registry maintainers."

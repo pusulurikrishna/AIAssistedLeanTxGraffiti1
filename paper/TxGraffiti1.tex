@@ -1,0 +1,56 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\title{An AI-Assisted Lean 4 Formalization of TxGraffiti Conjecture 1}
+\author{Krishna Pusuluri \\ \small (with AI-assisted Lean formalization and exposition via Google Antigravity Orchestrator)}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a complete, machine-checked Lean 4 formalization of TxGraffiti Conjecture~1 (\texttt{arXiv:2507.17780}), originally conjectured by Davila, Brimkov, and Pepper and proved analytically by Chakshu Gupta (\texttt{arXiv:2606.29553}): for every finite connected simple graph $G$ with maximum degree $\Delta(G) \ge 2$, the independence number $\alpha(G)$, annihilation number $a(G)$, and Havel--Hakimi residue $R(G)$ satisfy $(a(G) + R(G))/\Delta(G) \le \alpha(G)$. Our formalization adapts Gupta's annihilation-number Caro--Wei inequality and connected $\Delta(G) = 2$ analysis together with a formal Havel--Hakimi majorization and switch proof that $R(G) \le \alpha(G)$. All proofs are verified unconditionally inside Lean~4 (\texttt{leanprover/lean4:v4.37.0-rc2}, Mathlib4) using only the three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), and accepted across Lean's kernel, \texttt{nanoda}, and \texttt{con-ron} via Palomar Comparator. Consistent with our black-box verification workflow, the human author is not a specialist in combinatorics and relied on kernel verification of the benchmark statements while AI tools drafted the formal proofs and technical exposition.
+\end{abstract}
+
+\section{Statement of the Formalized Theorem}
+Let $G = (V, E)$ be a finite simple graph with vertex degrees $d(v)$, maximum degree $\Delta(G)$, independence number $\alpha(G)$, annihilation number $a(G)$ (maximum cardinality of a submultiset of degrees whose sum does not exceed $|E|$), and Havel--Hakimi residue $R(G)$ (number of zeros remaining upon iterative Havel--Hakimi degree reduction). TxGraffiti Conjecture~1 states:
+
+\begin{quote}
+\textbf{Theorem (\texttt{TxGraffiti1Challenge.tx\_graffiti\_conjecture\_1}).}
+For every finite connected simple graph $G$ on a finite vertex type $V$ with $\Delta(G) \ge 2$,
+\[
+  \frac{a(G) + R(G)}{\Delta(G)} \le \alpha(G).
+\]
+\end{quote}
+
+The statement formalized in \texttt{Challenge.lean} (importing exact \texttt{FormalConjecturesForMathlib}-compatible definitions from \texttt{TxGraffiti1/Defs.lean}) matches Google DeepMind's \texttt{formal-conjectures} benchmark (\texttt{FormalConjectures/Arxiv/2507.17780/1.lean}).
+
+\section{Modular Proof Architecture}
+The Lean formalization comprises roughly 4,700 lines across self-contained modules:
+\begin{enumerate}
+  \item \textbf{Caro--Wei bound (\texttt{TxGraffiti1/CaroWei.lean}):} Proves $\sum_{v \in V} (\deg(v)+1)^{-1} \le \alpha(G)$ by strong induction on $|V|$, eliminating a minimum-degree vertex together with its neighbors.
+  \item \textbf{Gupta's annihilation-number bounds (\texttt{TxGraffiti1/GuptaBound.lean}):}
+    \begin{itemize}
+      \item For $\Delta(G) \ge 1$, proves $a(G) \le \frac{\Delta(G)+1}{2}\sum_{v \in V} (\deg(v)+1)^{-1} \le \frac{\Delta(G)+1}{2}\alpha(G)$.
+      \item For connected graphs with $\Delta(G) = 2$, proves $|V| \le |E| + 1$ in general, shows $|V| \le 2\alpha(G)$ when components are not $2$-regular, and treats the $2$-regular case directly to obtain $a(G) \le \alpha(G)$.
+    \end{itemize}
+  \item \textbf{Havel--Hakimi residue bound (\texttt{TxGraffiti1/HHSwitch.lean}, \texttt{TxGraffiti1/ResidueBound.lean}):}
+    Establishes $R(G) \le \alpha(G)$ for all finite simple graphs via a majorization and switch argument on degree lists: comparing the degree sequence of $G - v$ (for a maximum-degree vertex $v$) with one Havel--Hakimi step $\mathrm{HH}(G)$, decomposing majorization (\texttt{dom}) into elementary transfers (\texttt{ElemStep}), and proving by mutual strong induction on list length that majorization preserves a closed pair invariant (\texttt{dom} or \texttt{inv}) throughout the Havel--Hakimi elimination sequence.
+  \item \textbf{Unconditional assembly (\texttt{TxGraffiti1/TxGraffiti1Unconditional.lean}):}
+    Splits on $\Delta(G) = 2$ versus $\Delta(G) \ge 3$ (noting $\frac{\Delta+1}{2} + 1 \le \Delta$ for $\Delta \ge 3$) to yield $(a(G) + R(G))/\Delta(G) \le \alpha(G)$.
+\end{enumerate}
+
+\section{Verification and AI-Assisted Methodology}
+This formalization was constructed with \textbf{Google Antigravity Orchestrator} using \textbf{Gemini 4 Neon Medium} (subscription-based usage; builds executed on a Dell Precision 7820 Tower workstation). Finite-graph Python checks ($n \le 9$) were used strictly as untrusted heuristic checks while engineering the Havel--Hakimi switch invariants; final mathematical correctness rests entirely on typechecking by Lean~4.
+
+The repository passes both \texttt{./scripts/verify\_lean.sh} (confirming zero \texttt{sorry}, zero custom axioms, and dependency strictly on \texttt{[propext, Classical.choice, Quot.sound]} in \texttt{TxGraffiti1/AxiomAudit.lean}) and \texttt{./scripts/verify-comparator.sh} (confirming kernel equivalence of \texttt{Challenge.lean} and \texttt{Solution.lean} across Lean's default kernel, \texttt{nanoda}, and \texttt{con-ron}, with 12,458 declarations accepted). Consistent with a black-box verification workflow for non-specialists, the human author audited the statement surface, axiom dependencies, and automated verifier gates, while AI drafted the internal proofs and exposition.
+
+\begin{thebibliography}{9}
+\bibitem{davila2025} R.~Davila, B.~Brimkov, and R.~Pepper, \emph{In Reverie Together: Ten Years of Mathematical Discovery with a Machine Collaborator}, \texttt{arXiv:2507.17780}, 2025.
+\bibitem{gupta2026} C.~Gupta, \emph{An annihilation-number Caro--Wei bound: a TxGraffiti conjecture and an independence-number bracket}, \texttt{arXiv:2606.29553}, 2026.
+\bibitem{fc} Google DeepMind, \emph{formal-conjectures}, \url{https://github.com/google-deepmind/formal-conjectures}.
+\end{thebibliography}
+
+\end{document}

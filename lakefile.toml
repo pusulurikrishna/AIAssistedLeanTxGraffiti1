@@ -1,0 +1,23 @@
+name = "TxGraffiti1Lean"
+version = "0.1.0"
+defaultTargets = ["TxGraffiti1Proof"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+
+[[lean_lib]]
+name = "TxGraffiti1Proof"
+roots = ["TxGraffiti1Proof"]
+
+[[lean_lib]]
+name = "TxGraffiti1"
+roots = ["TxGraffiti1"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
