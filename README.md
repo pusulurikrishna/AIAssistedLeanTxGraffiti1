@@ -12,7 +12,7 @@ It is packaged for independent verification and Palomar Registry submission (`Ch
 
 ## Target Theorem Statement
 
-In [`Challenge.lean`](./Challenge.lean) (importing the exact `SimpleGraph` definitions from [`TxGraffiti1/Defs.lean`](./TxGraffiti1/Defs.lean)) and proved in [`Solution.lean`](./Solution.lean) (via [`TxGraffiti1/TxGraffiti1Unconditional.lean`](./TxGraffiti1/TxGraffiti1Unconditional.lean)):
+In [`Challenge.lean`](./Challenge.lean) (self-contained, importing only Mathlib, with inlined `SimpleGraph` definitions matching [`TxGraffiti1/Defs.lean`](./TxGraffiti1/Defs.lean)) and proved in [`Solution.lean`](./Solution.lean) (via [`TxGraffiti1/TxGraffiti1Unconditional.lean`](./TxGraffiti1/TxGraffiti1Unconditional.lean)):
 
 ```lean
 theorem tx_graffiti_conjecture_1 (V : Type) [Fintype V] [DecidableEq V]
@@ -21,7 +21,7 @@ theorem tx_graffiti_conjecture_1 (V : Type) [Fintype V] [DecidableEq V]
     (G.annihilationNumber + SimpleGraph.residue G : ℝ) / G.maxDegree ≤ G.indepNum
 ```
 
-`Challenge.lean` imports [`TxGraffiti1/Defs.lean`](./TxGraffiti1/Defs.lean) (`64` lines, zero `sorry`) so both `Challenge` and `Solution` share the exact kernel constants for `SimpleGraph.degreeMultiset`, `SimpleGraph.annihilationNumber`, `SimpleGraph.havelHakimiStep`, `SimpleGraph.residueAux`, and `SimpleGraph.residue` (avoiding module-scoped `_proof_` constant differences in tactic blocks).
+`Challenge.lean` (`88` lines, zero `sorry` in definitions) is completely self-contained over Mathlib so Palomar can compile it in isolation, while [`TxGraffiti1/Defs.lean`](./TxGraffiti1/Defs.lean) (`70` lines) provides the matching `SimpleGraph.degreeMultiset`, `SimpleGraph.annihilationNumber`, `SimpleGraph.havelHakimiStep`, `SimpleGraph.residueAux`, and `SimpleGraph.residue` definitions used by `Solution.lean`.
 
 ---
 
@@ -76,7 +76,7 @@ Verified locally to accept `Solution` with `"Your solution is okay!"` across Lea
 
 | Path | Lines | Role |
 |---|---:|---|
-| `TxGraffiti1/Defs.lean` | 64 | Exact `FormalConjecturesForMathlib` graph-invariant definitions |
+| `TxGraffiti1/Defs.lean` | 70 | Exact `FormalConjecturesForMathlib` graph-invariant definitions |
 | `TxGraffiti1/CaroWei.lean` | 184 | Proof of the Caro–Wei independence-number lower bound |
 | `TxGraffiti1/GuptaBound.lean` | 595 | Proof of Gupta's annihilation-number Caro–Wei and connected $\Delta = 2$ bounds |
 | `TxGraffiti1/HHSwitch.lean` | 1,391 | Majorization (`dom`), elementary switches (`ElemStep`), and Havel–Hakimi transfer |
@@ -84,7 +84,7 @@ Verified locally to accept `Solution` with `"Your solution is okay!"` across Lea
 | `TxGraffiti1/TxGraffiti1Unconditional.lean` | 76 | Combined unconditional proof of TxGraffiti Conjecture 1 |
 | `TxGraffiti1/AxiomAudit.lean` | 12 | Kernel axiom dependency checks (`#print axioms`) |
 | `TxGraffiti1Proof.lean` | 5 | Root library entrypoint |
-| `Challenge.lean` | 32 | Palomar Comparator benchmark statement (deliberate `sorry`) |
+| `Challenge.lean` | 88 | Self-contained Palomar Comparator benchmark statement (deliberate `sorry`) |
 | `Solution.lean` | 25 | Matching machine-checked solution declaration |
 | `scripts/verify_lean.sh` | 45 | Build and axiom verification gate |
 | `scripts/verify-comparator.sh` | 40 | Multi-kernel Palomar Comparator check (`Lean`, `nanoda`, `con-ron`) |

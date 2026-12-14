@@ -48,10 +48,10 @@ status:
   scope: >-
     Unconditionally proves TxGraffiti Conjecture 1 in Lean 4 using only the
     three standard axioms (propext, Classical.choice, Quot.sound). Challenge.lean
-    imports TxGraffiti1/Defs.lean (64 lines, zero sorry) for the exact
+    is self-contained (importing only Mathlib) and inlines the exact
     SimpleGraph.annihilationNumber and SimpleGraph.residue definitions matching
-    FormalConjecturesForMathlib. Does not claim formalization of other TxGraffiti
-    conjectures in arXiv:2507.17780.
+    TxGraffiti1/Defs.lean and FormalConjecturesForMathlib. Does not claim
+    formalization of other TxGraffiti conjectures in arXiv:2507.17780.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]

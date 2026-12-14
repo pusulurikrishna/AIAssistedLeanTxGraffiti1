@@ -44,8 +44,14 @@ def havelHakimiStep (s : List ℕ) : List ℕ :=
     (decremented ++ remaining).mergeSort (· ≥ ·)
 
 theorem havelHakimiStep_length_cons (d : ℕ) (rest : List ℕ) :
-    (havelHakimiStep (d :: rest)).length = rest.length := by
-  grind [havelHakimiStep, List.length_mergeSort]
+    (havelHakimiStep (d :: rest)).length = rest.length :=
+  (List.length_mergeSort _).trans <|
+    (List.length_append).trans <|
+      (congrArg (· + (rest.splitAt d).2.length) (List.length_map _)).trans <|
+        (List.length_append.symm.trans <|
+          congrArg List.length <|
+            (congrArg (fun p : List ℕ × List ℕ => p.1 ++ p.2) (@List.splitAt_eq ℕ d rest)).trans
+              (List.take_append_drop d rest))
 
 /-- Recursive Havel–Hakimi zero-count on a non-increasing degree list. -/
 def residueAux : List ℕ → ℕ
